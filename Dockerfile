@@ -161,7 +161,7 @@ RUN apk add --no-cache \
       ffmpeg \
       ripgrep fd fzf bat eza tree file less \
       jq yq xh jo \
-      htop btop tmux stow direnv zoxide starship \
+      htop tmux stow direnv zoxide \
       git git-lfs gh glab delta difftastic lazygit \
       just sqlite yamllint \
       mtr iputils
@@ -210,8 +210,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv tool install pylint && \
     uv tool install pytest && \
     uv tool install basedpyright && \
-    uv tool install pre-commit && \
-    uv tool install httpie
+    uv tool install pre-commit
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     if [ "${INCLUDE_SEMGREP}" = "1" ]; then uv tool install semgrep; fi
